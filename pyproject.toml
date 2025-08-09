@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meterian-reports"
+version = "0.1.0"
+description = "Fetch Meterian v2 reports and export CSV of JavaScript projects with ISO dates."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+dependencies = ["requests>=2,<3"]
+
+[project.scripts]
+meterian-reports = "generate_reports:main"
+
+# Install a single module from src/ as top-level `generate_reports.py`
+[tool.hatch.build.targets.wheel]
+only-include = ["src/generate_reports.py"]
+sources = ["src"]
+
+# (optional) keep the sdist minimal
+[tool.hatch.build.targets.sdist]
+only-include = ["src/generate_reports.py", "README.md", "pyproject.toml"]
